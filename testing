@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rotating Clock</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #111;
+      color: #fff;
+      font-family: sans-serif;
+    }
+
+    .clock {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      border: 14px solid #444;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #222 0%, #111 70%);
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.04),
+        inset 0 0 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .clock::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+    }
+
+    .mark {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      width: 4px;
+      height: 24px;
+      background: #f5f5f5;
+      transform-origin: center 150px;
+      opacity: 0.88;
+    }
+
+    .hand {
+      position: absolute;
+      left: 50%;
+      bottom: 50%;
+      transform-origin: center 100%;
+      border-radius: 12px;
+      transition: transform 0.05s ease-out;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
+    }
+
+    .hour {
+      width: 12px;
+      height: 85px;
+      background: #f2d26b;
+    }
+    .minute {
+      width: 9px;
+      height: 120px;
+      background: #8bd2ff;
+    }
+
+    .second {
+      width: 4px;
+      height: 140px;
+      background: #ff6b6b;
+    }
+
+    .center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      background: #fff;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="clock">
+    <div class="mark" style="transform: translateX(-50%) rotate(0deg);"></div>
+    <div class="mark" style="transform: translateX(-50%) rotate(30deg);"></div>
+    <div class="mark" style="transform: translateX(-50%) rotate(60deg);"></div>
+    <div class="mark" style="transform: translateX(-50%) rotate(90deg);"></div>
+    <div class="mark" style="transform: translateX(-50%) rotate(120deg);"></div>
+    <div class="mark" style="transform: translateX(-50%) rotate(150deg);"></div>
+    <div class="mark" style="transform: translateX(-50%) rotate(180deg);"></div>
+    <div class="mark" style="transform: translateX(-50%) rotate(210deg);"></div>
+    <div class="mark" style="transform: translateX(-50%) rotate(240deg);"></div>
+    <div class="mark" style="transform: translateX(-50%) rotate(270deg);"></div>
+    <div class="mark" style="transform: translateX(-50%) rotate(300deg);"></div>
+    <div class="mark" style="transform: translateX(-50%) rotate(330deg);"></div>
+    <div class="hand hour"></div>
+    
